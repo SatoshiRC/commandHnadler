@@ -25,8 +25,7 @@ struct CommandHandler{
         this->command[id] = command;
     }
 
-    template<size_t size>
-    void execute(std::array<uint8_t, size> &buffer);
+    void onReceive(std::vector<uint8_t> &buffer);
 
 private:
     std::map<COMMAND_ID, CommandBase*> command;

@@ -1,19 +1,20 @@
 #include "commandHandler.hpp"
 
-template<size_t size>
-void CommandHandler::execute(std::array<uint8_t, size> &buffer){
+void CommandHandler::onReceive(std::vector<uint8_t> &buffer){
+    buffer.shrink_to_fit();
     if(buffer.front() && buffer.back()){
        return; 
     }
 
-    if(!command.contains(buffer[1])){
+    if(command.find((COMMAND_ID)buffer[1]) == command.end()){
         return;
     }
 
-    if(size != command[buffer[1]]->getLength()){
+    if(buffer.size() != command[(COMMAND_ID)buffer[1]]->getLength()){
         return;
     }
 
-    command[buffer[1]]->execute(buffer);
+    CommandBase *_command = command[(COMMAND_ID)buffer[1]];
+    _command->onReceive(buffer);
 
 }
