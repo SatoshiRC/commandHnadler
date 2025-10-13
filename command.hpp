@@ -1,6 +1,12 @@
 #ifndef _INC_COMMAND_HPP_
 #define _INC_COMMAND_HPP_
 
+/* Canstで使用するコマンドの実装
+ * アプリケーションで受信したコマンドはcommandHandlerのonReceive()か各コマンドのonReceive()を呼び出す．
+ * 受信イベントの処理は地上系と機体で異なるのでアプリケーションごとに実装する．
+ * コマンドを送信するときはconstructBuffer()関数で生成したフレームをアプリケーション側で送信する．
+*/
+
 #include <array>
 #include <vector>
 #include <functional>
