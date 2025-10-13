@@ -36,17 +36,19 @@ struct SensorStatusCommand:public CommandBase{
 
     void onReceive(std::vector<uint8_t> &rawBuffer);
     std::vector<uint8_t> constructBuffer(
-        bool isErrorOnIMU,
-        bool isErrorOnBarometer,
-        bool isErrorOnGps,
         bool isErrorOnTof,
-        bool isErrorOnCamera);
+        bool isErrorOnCamera,    
+        bool isErrorOnBarometer,
+        bool isErrorOnMagnetmeter,
+        bool isErrorOnImu,
+        bool isErrorOnGps);
 private:
-    bool isErrorOnIMU;
-    bool isErrorOnBarometer;
-    bool isErrorOnGps;
     bool isErrorOnTof;
     bool isErrorOnCamera;
+    bool isErrorOnBarometer;
+    bool isErrorOnMagnetmeter;
+    bool isErrorOnImu;
+    bool isErrorOnGps;
 };
 
 struct RequestCommand:public CommandBase{
