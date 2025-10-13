@@ -7,22 +7,12 @@
 
 #include "command.hpp"
 
-enum class COMMAND_ID{
-    CONNACTION_CHACK = 0,
-    SENSOR_STATUS,
-    REQUEST,
-    SET_GOAL,
-    ALTITUDE,
-    SET_MODE,
-    ABSOLUTE_NAVIGATION,
-    RELATIVE_NAVIGATION,
-};
-
 struct CommandHandler{
     CommandHandler();
 
     inline void registerCommand(CommandBase *command){
-        this->command[command->getCommandId()] = command;
+        COMMAND_ID id = command->getCommandId();
+        this->command[id] = command;
     }
 
     void onReceive(std::vector<uint8_t> &buffer);

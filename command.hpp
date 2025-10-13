@@ -10,7 +10,18 @@
 #include <array>
 #include <vector>
 #include <functional>
-#include "commandHandler.hpp"
+#include <cstdint>
+
+enum class COMMAND_ID{
+    CONNACTION_CHACK = 0,
+    SENSOR_STATUS,
+    REQUEST,
+    SET_GOAL,
+    ALTITUDE,
+    SET_MODE,
+    ABSOLUTE_NAVIGATION,
+    RELATIVE_NAVIGATION,
+};
 
 struct CommandBase{
     CommandBase(COMMAND_ID id, uint8_t length):id(id), length(length+3){}
@@ -18,7 +29,7 @@ struct CommandBase{
     uint8_t getLength(){return length;}
     COMMAND_ID getCommandId(){return id;}
     virtual void onReceive(std::vector<uint8_t> &rawBuffer) = 0;
-    virtual std::vector<uint8_t> constructBuffer() = 0;
+    std::vector<uint8_t> constructBuffer(){std::vector<uint8_t> res; return res;}
 protected:
     const COMMAND_ID id;
     const uint8_t length;
