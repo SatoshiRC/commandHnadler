@@ -21,8 +21,8 @@ enum class COMMAND_ID{
 struct CommandHandler{
     CommandHandler();
 
-    inline void registerCommand(COMMAND_ID id, CommandBase *command){
-        this->command[id] = command;
+    inline void registerCommand(CommandBase *command){
+        this->command[command->getCommandId()] = command;
     }
 
     void onReceive(std::vector<uint8_t> &buffer);

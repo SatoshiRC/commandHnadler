@@ -16,6 +16,7 @@ struct CommandBase{
     CommandBase(COMMAND_ID id, uint8_t length):id(id), length(length+3){}
     ~CommandBase(){};
     uint8_t getLength(){return length;}
+    COMMAND_ID getCommandId(){return id;}
     virtual void onReceive(std::vector<uint8_t> &rawBuffer) = 0;
     virtual std::vector<uint8_t> constructBuffer() = 0;
 protected:
